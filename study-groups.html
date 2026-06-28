@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Study Groups - UniHub</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container nav">
+            <div class="logo">
+                <a href="index.html" style="color: white;">UniHub</a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="community.html">Community & Doubts</a></li>
+                <li><a href="profiles.html">Students</a></li>
+                <li><a href="resources.html">Resources</a></li>
+                <li><a href="internships.html">Internships</a></li>
+                <li><a href="study-groups.html" class="active">Study Groups</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li id="auth-nav-item" style="position: relative;">
+                    <a href="login.html" class="btn-login" id="login-btn">Login / Register</a>
+                    <div id="user-menu" style="display: none; align-items: center; justify-content: center;">
+                        <span id="hamburger-btn" style="cursor: pointer; font-size: 24px; padding: 0 10px; color: #4b5563;">&#9776;</span>
+                        <div id="logout-dropdown" style="display: none; position: absolute; top: 100%; right: 0; background: white; border: 1px solid #e5e7eb; border-radius: 6px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); padding: 10px; min-width: 120px; z-index: 1000;">
+                            <a href="#" id="logout-btn" style="color: #ef4444; padding: 8px 12px; display: block; text-align: center; font-weight: 500;">Log Out</a>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="container section">
+        <h2 class="section-title">Join a Study Group</h2>
+        <p style="text-align: center; margin-bottom: 30px; color: #555;">Collaborate with batchmates to prepare for end-semester exams, certifications, or programming challenges.</p>
+
+        <div style="text-align: right; margin-bottom: 20px;">
+            <button class="btn">+ Create New Group</button>
+        </div>
+
+        <div class="grid">
+            
+            <div class="card">
+                <h3>DSA Practice Squad</h3>
+                <p style="color: #666; font-size: 14px; margin-bottom: 10px;">Subject: <strong>Data Structures & Algorithms</strong></p>
+                <div style="margin-bottom: 15px;">
+                    <span class="tag">C++</span>
+                    <span class="tag">Java</span>
+                    <span class="tag">LeetCode</span>
+                </div>
+                <p style="font-size: 14px; margin-bottom: 15px;">We solve 2 Leetcode problems daily and discuss the optimal approaches. Perfect for 2nd and 3rd year students preparing for campus placements.</p>
+                <div style="font-size: 12px; color: #555; margin-bottom: 15px;">Members: 45 | Admin: Aditya Verma</div>
+                <button class="btn" style="width: 100%;" onclick="alert('Join Request Sent!')">Join Group</button>
+            </div>
+
+            <div class="card">
+                <h3>OS End-Sem Prep</h3>
+                <p style="color: #666; font-size: 14px; margin-bottom: 10px;">Subject: <strong>Operating Systems</strong></p>
+                <div style="margin-bottom: 15px;">
+                    <span class="tag">Academics</span>
+                    <span class="tag">3rd Year</span>
+                </div>
+                <p style="font-size: 14px; margin-bottom: 15px;">A temporary group for 3rd years to share notes, discuss important questions given by professors, and clear doubts before the Operating Systems end-semester exam.</p>
+                <div style="font-size: 12px; color: #555; margin-bottom: 15px;">Members: 120 | Admin: Megha Sharma</div>
+                <button class="btn" style="width: 100%;" onclick="alert('Join Request Sent!')">Join Group</button>
+            </div>
+
+            <div class="card">
+                <h3>Web Dev Beginners</h3>
+                <p style="color: #666; font-size: 14px; margin-bottom: 10px;">Subject: <strong>Web Development</strong></p>
+                <div style="margin-bottom: 15px;">
+                    <span class="tag">HTML</span>
+                    <span class="tag">CSS</span>
+                    <span class="tag">JS</span>
+                </div>
+                <p style="font-size: 14px; margin-bottom: 15px;">Absolute beginners gathering here. We try to recreate simple UI designs and help each other find syntax errors. No advanced framework talk allowed yet!</p>
+                <div style="font-size: 12px; color: #555; margin-bottom: 15px;">Members: 30 | Admin: Karan Singh</div>
+                <button class="btn" style="width: 100%;" onclick="alert('Join Request Sent!')">Join Group</button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p><strong>UniHub - A Student Mini Project</strong></p>
+            <p>&copy; 2026 College Student Community</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            const loginBtn = document.getElementById('login-btn');
+            const userMenu = document.getElementById('user-menu');
+            const hamburgerBtn = document.getElementById('hamburger-btn');
+            const logoutDropdown = document.getElementById('logout-dropdown');
+            const logoutBtn = document.getElementById('logout-btn');
+
+            if (isLoggedIn === 'true') {
+                if (loginBtn) loginBtn.style.display = 'none';
+                if (userMenu) userMenu.style.display = 'flex';
+            }
+
+            if (hamburgerBtn) {
+                hamburgerBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    logoutDropdown.style.display = logoutDropdown.style.display === 'none' ? 'block' : 'none';
+                });
+            }
+
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    localStorage.removeItem('isLoggedIn');
+                    window.location.reload();
+                });
+            }
+
+            document.addEventListener('click', function(e) {
+                if (logoutDropdown && logoutDropdown.style.display === 'block' && !userMenu.contains(e.target)) {
+                    logoutDropdown.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

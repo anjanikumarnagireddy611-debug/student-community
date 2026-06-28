@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Events & Announcements - UniHub</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container nav">
+            <div class="logo">
+                <a href="index.html" style="color: white;">UniHub</a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="community.html">Community & Doubts</a></li>
+                <li><a href="profiles.html">Students</a></li>
+                <li><a href="resources.html">Resources</a></li>
+                <li><a href="internships.html">Internships</a></li>
+                <li><a href="study-groups.html">Study Groups</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="events.html" class="active">Events</a></li>
+                <li id="auth-nav-item" style="position: relative;">
+                    <a href="login.html" class="btn-login" id="login-btn">Login / Register</a>
+                    <div id="user-menu" style="display: none; align-items: center; justify-content: center;">
+                        <span id="hamburger-btn" style="cursor: pointer; font-size: 24px; padding: 0 10px; color: #4b5563;">&#9776;</span>
+                        <div id="logout-dropdown" style="display: none; position: absolute; top: 100%; right: 0; background: white; border: 1px solid #e5e7eb; border-radius: 6px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); padding: 10px; min-width: 120px; z-index: 1000;">
+                            <a href="#" id="logout-btn" style="color: #ef4444; padding: 8px 12px; display: block; text-align: center; font-weight: 500;">Log Out</a>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="container section">
+        <h2 class="section-title">Events & Announcements</h2>
+        <p style="text-align: center; margin-bottom: 30px; color: #555;">Stay updated with strictly academic and extra-curricular college activities.</p>
+
+        <div class="grid">
+            
+            <div class="card" style="background-color: #e6f2ff; border: 2px solid #0b5e8c;">
+                <div style="font-size: 30px; margin-bottom: 5px;">🏆</div>
+                <h3 style="color: #0b5e8c; text-decoration: underline;">Annual TechFest 2026</h3>
+                <p style="color: #333; font-weight: bold; background-color: white; padding: 5px; border: 1px dotted #ccc;">Date: 10th - 12th April 2026 | Venue: Main Campus</p>
+                <p style="font-size: 16px;">Our college's biggest tech festival is back! Participate in coding relays, robowars, and guest lectures from industry veterans. Register your teams before March 30th.</p>
+                <br>
+                <button class="btn">View Schedule & Rules</button>
+            </div>
+
+            <div class="card" style="background-color: #e8f5e9; border: 2px solid #2e7d32;">
+                <div style="font-size: 30px; margin-bottom: 5px;">💼</div>
+                <h3 style="color: #2e7d32; text-decoration: underline;">TCS Mega Placement Drive</h3>
+                <p style="color: #333; font-weight: bold; background-color: white; padding: 5px; border: 1px dotted #ccc;">Date: 22nd April 2026 | Venue: Auditorium A</p>
+                <p style="font-size: 16px;">Mandatory for all unplaced 4th year students. The initial aptitude and coding test will happen in the computer labs at 9 AM sharp. Dress code is strictly formal.</p>
+                <br>
+                <button class="btn">Download Instructions</button>
+            </div>
+
+            <div class="card" style="background-color: #fff8e1; border: 2px solid #ff9800;">
+                <div style="font-size: 30px; margin-bottom: 5px;">🎤</div>
+                <h3 style="color: #ff9800; text-decoration: underline;">Tech Talk: Future of AI</h3>
+                <p style="color: #333; font-weight: bold; background-color: white; padding: 5px; border: 1px dotted #ccc;">Date: Next Friday, 3 PM | Venue: Seminar Hall 1</p>
+                <p style="font-size: 16px;">Guest lecture by our proud Alumni, Mr. Rahul, currently working as an AI Researcher. He will discuss practical AI applications and how students should adapt upskill quickly.</p>
+                <br>
+                <button class="btn">RSVP (Limited Seats)</button>
+            </div>
+
+            <div class="card" style="background-color: #ffebee; border: 2px solid #d32f2f;">
+                <div style="font-size: 30px; margin-bottom: 5px;">📢</div>
+                <h3 style="color: #d32f2f; text-decoration: underline;">Important Notice: Mid-Sem Exams</h3>
+                <p style="color: #333; font-weight: bold; background-color: white; padding: 5px; border: 1px dotted #ccc;">Date: Starts 15th March | Applicable for: All Years</p>
+                <p style="font-size: 16px;">The final timetable for the mid-semester examinations has been released on the main college website. Please verify your subject codes and start preparing.</p>
+                <br>
+                <button class="btn">Check Timetable</button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p><strong>UniHub - A Student Mini Project</strong></p>
+            <p>&copy; 2026 College Student Community</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            const loginBtn = document.getElementById('login-btn');
+            const userMenu = document.getElementById('user-menu');
+            const hamburgerBtn = document.getElementById('hamburger-btn');
+            const logoutDropdown = document.getElementById('logout-dropdown');
+            const logoutBtn = document.getElementById('logout-btn');
+
+            if (isLoggedIn === 'true') {
+                if (loginBtn) loginBtn.style.display = 'none';
+                if (userMenu) userMenu.style.display = 'flex';
+            }
+
+            if (hamburgerBtn) {
+                hamburgerBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    logoutDropdown.style.display = logoutDropdown.style.display === 'none' ? 'block' : 'none';
+                });
+            }
+
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    localStorage.removeItem('isLoggedIn');
+                    window.location.reload();
+                });
+            }
+
+            document.addEventListener('click', function(e) {
+                if (logoutDropdown && logoutDropdown.style.display === 'block' && !userMenu.contains(e.target)) {
+                    logoutDropdown.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

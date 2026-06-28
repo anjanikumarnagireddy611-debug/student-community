@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Community Discussions - UniHub</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container nav">
+            <div class="logo">
+                <a href="index.html" style="color: white;">UniHub</a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="community.html" class="active">Community & Doubts</a></li>
+                <li><a href="profiles.html">Students</a></li>
+                <li><a href="resources.html">Resources</a></li>
+                <li><a href="internships.html">Internships</a></li>
+                <li><a href="study-groups.html">Study Groups</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li id="auth-nav-item" style="position: relative;">
+                    <a href="login.html" class="btn-login" id="login-btn">Login / Register</a>
+                    <div id="user-menu" style="display: none; align-items: center; justify-content: center;">
+                        <span id="hamburger-btn" style="cursor: pointer; font-size: 24px; padding: 0 10px; color: #4b5563;">&#9776;</span>
+                        <div id="logout-dropdown" style="display: none; position: absolute; top: 100%; right: 0; background: white; border: 1px solid #e5e7eb; border-radius: 6px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); padding: 10px; min-width: 120px; z-index: 1000;">
+                            <a href="#" id="logout-btn" style="color: #ef4444; padding: 8px 12px; display: block; text-align: center; font-weight: 500;">Log Out</a>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="container" style="padding: 40px 0; max-width: 800px;">
+        <h2 class="section-title">Student Discussion Forum</h2>
+        
+        <div style="text-align: right; margin-bottom: 20px;">
+            <button class="btn">+ Ask a Doubt</button>
+        </div>
+
+        <!-- Post 1: Junior Doubt -->
+        <div class="post-card">
+            <div class="post-header">
+                <h3 class="post-title">Error in defining arrays in C++ (Variable Sized Object)</h3>
+                <div class="post-meta">
+                    <strong>Ravi Kumar</strong> (Junior - 1st Year) | Posted today at 10:00 AM | Subject: Programming in C++
+                </div>
+            </div>
+            <div class="post-body">
+                <p>Hi seniors, I'm trying to declare an array in C++ like `int n; cin >> n; int arr[n];`. My code runs sometimes but sometimes gives a segmentation fault. My professor said variable sized object may not be intialized. What should I use instead?</p>
+            </div>
+            
+            <div class="comments">
+                <div class="comment-box">
+                    <div class="comment-meta">Megha Sharma (Senior - 3rd Year)</div>
+                    <p>Hey Ravi! Standard C++ does not support Variable Length Arrays (VLAs). Sometimes GCC compilers allow it as an extension, which is why it works sometimes. You should dynamically allocate memory using `int* arr = new int[n];` or better yet, use the Standard Template Library (STL) vectors: `#include <vector>` and then `std::vector<int> arr(n);`</p>
+                </div>
+                <div class="comment-box">
+                    <div class="comment-meta">Ravi Kumar (Junior - 1st Year)</div>
+                    <p>Got it! I will start studying vectors. Thank you so much!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Post 2: Senior Guidance -->
+        <div class="post-card">
+            <div class="post-header">
+                <h3 class="post-title">Preparation Guide for Upcoming Campus Placements</h3>
+                <div class="post-meta">
+                    <strong>Aditya Verma</strong> (Senior - 4th Year) | Posted yesterday | Placement Advice
+                </div>
+            </div>
+            <div class="post-body">
+                <p>Hello 3rd-year juniors! Since campus drives will start in 3 months, I wanted to share my strategy that helped me get placed at a top MNC. Focus on:<br>
+                1. Core Subjects: OS, DBMS, Computer Networks<br>
+                2. DSA: Graphs, DP, Trees (don't ignore easy Array/String problems though!)<br>
+                3. Good projects (at least one full-stack or heavily domain-specific project).<br>
+                I have uploaded my notes in the Resources section. Feel free to ask any doubts below.</p>
+            </div>
+            
+            <div class="comments">
+                <div class="comment-box">
+                    <div class="comment-meta">Sneha Patil (Junior - 3rd Year)</div>
+                    <p>Thank you Aditya bhaiya. For the project, is a simple CRUD application using MERN stack enough, or should we include specific features?</p>
+                </div>
+                <div class="comment-box">
+                    <div class="comment-meta">Aditya Verma (Senior - 4th Year)</div>
+                    <p>MERN is good, but try to add a unique feature. E.g., if it's an e-commerce app, add a recommendation engine (even a simple one) or payment gateway integration. It gives you something unique to talk about in the interview.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Post 3: Project Discussion -->
+        <div class="post-card">
+            <div class="post-header">
+                <h3 class="post-title">Which Database is better for a Real-Time Chat App?</h3>
+                <div class="post-meta">
+                    <strong>Karan Singh</strong> (2nd Year) | Posted 2 days ago | Web Development
+                </div>
+            </div>
+            <div class="post-body">
+                <p>I am planning to build a real-time student chat application for my semester project using Node.js. Should I go with MongoDB or Firebase for the database? Any insights from seniors who built similar projects?</p>
+            </div>
+            
+            <div class="comments">
+                <div class="comment-box">
+                    <div class="comment-meta">Arjun Reddy (Senior - 4th Year)</div>
+                    <p>Firebase Realtime Database or Firestore makes building it much faster since WebSockets and real-time syncing are handled out of the box. But if your goal is to strictly learn backend architecture and Socket.io, use Node.js + MongoDB + Socket.io.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p><strong>UniHub - A Student Mini Project</strong></p>
+            <p>&copy; 2026 College Student Community</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            const loginBtn = document.getElementById('login-btn');
+            const userMenu = document.getElementById('user-menu');
+            const hamburgerBtn = document.getElementById('hamburger-btn');
+            const logoutDropdown = document.getElementById('logout-dropdown');
+            const logoutBtn = document.getElementById('logout-btn');
+
+            if (isLoggedIn === 'true') {
+                if (loginBtn) loginBtn.style.display = 'none';
+                if (userMenu) userMenu.style.display = 'flex';
+            }
+
+            if (hamburgerBtn) {
+                hamburgerBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    logoutDropdown.style.display = logoutDropdown.style.display === 'none' ? 'block' : 'none';
+                });
+            }
+
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    localStorage.removeItem('isLoggedIn');
+                    window.location.reload();
+                });
+            }
+
+            document.addEventListener('click', function(e) {
+                if (logoutDropdown && logoutDropdown.style.display === 'block' && !userMenu.contains(e.target)) {
+                    logoutDropdown.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

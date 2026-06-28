@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Project Collaboration - UniHub</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container nav">
+            <div class="logo">
+                <a href="index.html" style="color: white;">UniHub</a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="community.html">Community & Doubts</a></li>
+                <li><a href="profiles.html">Students</a></li>
+                <li><a href="resources.html">Resources</a></li>
+                <li><a href="internships.html">Internships</a></li>
+                <li><a href="study-groups.html">Study Groups</a></li>
+                <li><a href="projects.html" class="active">Projects</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li id="auth-nav-item" style="position: relative;">
+                    <a href="login.html" class="btn-login" id="login-btn">Login / Register</a>
+                    <div id="user-menu" style="display: none; align-items: center; justify-content: center;">
+                        <span id="hamburger-btn" style="cursor: pointer; font-size: 24px; padding: 0 10px; color: #4b5563;">&#9776;</span>
+                        <div id="logout-dropdown" style="display: none; position: absolute; top: 100%; right: 0; background: white; border: 1px solid #e5e7eb; border-radius: 6px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); padding: 10px; min-width: 120px; z-index: 1000;">
+                            <a href="#" id="logout-btn" style="color: #8bef44; padding: 8px 12px; display: block; text-align: center; fo0nt-weight: 500;">Log Out</a>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="container section">
+        <h2 class="section-title">Project Collaboration</h2>
+        <p style="text-align: center; margin-bottom: 30px; color: #555;">Looking for teammates for your next Hackathon, Mini Project, or Major Research Project? Post your requirement here.</p>
+
+        <div style="text-align: right; margin-bottom: 20px;">
+            <button class="btn" style="background-color: #ffc107; color: #000;">+ Post Project Idea</button>
+        </div>
+
+        <div class="grid">
+            
+            <div class="post-card" style="width: 100%;">
+                <div class="post-header">
+                    <h3 class="post-title">Need 2 Teammates for Smart City Hackathon</h3>
+                    <div class="post-meta">
+                        Posted by <strong>Megha Sharma</strong> | Category: Hackathon | 3 days ago
+                    </div>
+                </div>
+                <div class="post-body">
+                    <p>I am participating in the National Smart City Hackathon. We are planning to build an IoT-based smart parking system that syncs with a web dashboard. I can handle the Machine Learning and basic backend. <br><br>
+                    <strong>Roles Needed:</strong>
+                    </p>
+                    <ul style="margin-left: 20px; font-size: 14px; margin-top: 10px;">
+                        <li>1x Hardware Enthusiast (Arduino / Raspberry Pi)</li>
+                        <li>1x Frontend Developer (React or plain HTML/JS)</li>
+                    </ul>
+                </div>
+                <div class="post-footer">
+                    <button class="btn" style="padding: 5px 10px; font-size: 14px;">Message Megha</button>
+                </div>
+            </div>
+
+            <div class="post-card" style="width: 100%;">
+                <div class="post-header">
+                    <h3 class="post-title">Database Mini Project - E-Library System</h3>
+                    <div class="post-meta">
+                        Posted by <strong>Karan Singh</strong> | Category: 4th Semester Mini Project | 1 week ago
+                    </div>
+                </div>
+                <div class="post-body">
+                    <p>I am looking for one partner for our DBMS mini project. I have designed the ER Diagram and written the SQL queries. I need someone who can build a simple PHP or Python UI to connect with the MySQL database so we can present it neatly to the professor.</p>
+                    <br>
+                    <strong>Required Skills:</strong> PHP or Streamlit / Python
+                </div>
+                <div class="post-footer">
+                    <button class="btn" style="padding: 5px 10px; font-size: 14px;">Message Karan</button>
+                </div>
+            </div>
+
+            <div class="post-card" style="width: 100%;">
+                <div class="post-header">
+                    <h3 class="post-title">Open Source Contributions - College Result Scraper</h3>
+                    <div class="post-meta">
+                        Posted by <strong>Aditya Verma</strong> | Category: Open Source / Research | 2 weeks ago
+                    </div>
+                </div>
+                <div class="post-body">
+                    <p>I am building a Python script that parses the college result PDFs and provides analytics (average marks, highest, lowest) for each subject dynamically. The code is hosted on our college GitHub org. I need juniors to help me write test cases and format the outputs. Great way to learn Git and Python!</p>
+                </div>
+                <div class="post-footer">
+                    <button class="btn" style="padding: 5px 10px; font-size: 14px;">View GitHub Repo</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p><strong>UniHub - A Student Mini Project</strong></p>
+            <p>&copy; 2026 College Student Community</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            const loginBtn = document.getElementById('login-btn');
+            const userMenu = document.getElementById('user-menu');
+            const hamburgerBtn = document.getElementById('hamburger-btn');
+            const logoutDropdown = document.getElementById('logout-dropdown');
+            const logoutBtn = document.getElementById('logout-btn');
+
+            if (isLoggedIn === 'true') {
+                if (loginBtn) loginBtn.style.display = 'none';
+                if (userMenu) userMenu.style.display = 'flex';
+            }
+
+            if (hamburgerBtn) {
+                hamburgerBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    logoutDropdown.style.display = logoutDropdown.style.display === 'none' ? 'block' : 'none';
+                });
+            }
+
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    localStorage.removeItem('isLoggedIn');
+                    window.location.reload();
+                });
+            }
+
+            document.addEventListener('click', function(e) {
+                if (logoutDropdown && logoutDropdown.style.display === 'block' && !userMenu.contains(e.target)) {
+                    logoutDropdown.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

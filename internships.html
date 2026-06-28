@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Internships & Opportunities - UniHub</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container nav">
+            <div class="logo">
+                <a href="index.html" style="color: white;">UniHub</a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="community.html">Community & Doubts</a></li>
+                <li><a href="profiles.html">Students</a></li>
+                <li><a href="resources.html">Resources</a></li>
+                <li><a href="internships.html" class="active">Internships</a></li>
+                <li><a href="study-groups.html">Study Groups</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li id="auth-nav-item" style="position: relative;">
+                    <a href="login.html" class="btn-login" id="login-btn">Login / Register</a>
+                    <div id="user-menu" style="display: none; align-items: center; justify-content: center;">
+                        <span id="hamburger-btn" style="cursor: pointer; font-size: 24px; padding: 0 10px; color: #4b5563;">&#9776;</span>
+                        <div id="logout-dropdown" style="display: none; position: absolute; top: 100%; right: 0; background: white; border: 1px solid #e5e7eb; border-radius: 6px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); padding: 10px; min-width: 120px; z-index: 1000;">
+                            <a href="#" id="logout-btn" style="color: #ef4444; padding: 8px 12px; display: block; text-align: center; font-weight: 500;">Log Out</a>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="container section">
+        <h2 class="section-title">Internships & Opportunities</h2>
+        <p style="text-align: center; margin-bottom: 30px; color: #555;">Find summer internships, training programs, and job referrals shared by our college alumni and seniors.</p>
+
+        <div style="text-align: right; margin-bottom: 20px;">
+            <button class="btn">+ Post Opportunity</button>
+        </div>
+
+        <div class="grid">
+            
+            <!-- Opportunity 1 -->
+            <div class="post-card" style="width: 100%;">
+                <div class="post-header">
+                    <h3 class="post-title">SDE Summer Intern at TechCorp (Off-Campus)</h3>
+                    <div class="post-meta">
+                        Shared by <strong>Aditya Verma (4th Year)</strong> | Remote | 2 months
+                    </div>
+                </div>
+                <div class="post-body">
+                    <p>TechCorp is looking for 3rd-year CS/IT students for a 2-month summer internship focusing on React and Node.js. If you have built projects using these technologies, please apply through the link below. I can also provide referrals for 2 strong candidates.</p>
+                    <br>
+                    <strong>Stipend:</strong> 15,000 INR / month <br>
+                    <strong>Deadline:</strong> May 10, 2026
+                </div>
+                <div class="post-footer">
+                    <button class="btn" style="padding: 5px 10px; font-size: 14px;">Apply Now</button>
+                    <button class="btn" style="padding: 5px 10px; font-size: 14px; background-color: #6c757d;">Request Referral</button>
+                </div>
+            </div>
+
+            <!-- Opportunity 2 -->
+            <div class="post-card" style="width: 100%;">
+                <div class="post-header">
+                    <h3 class="post-title">Web Development Bootcamp / Workshop</h3>
+                    <div class="post-meta">
+                        Shared by <strong>Placement Cell Coordinator</strong> | On-Campus | 5 days
+                    </div>
+                </div>
+                <div class="post-body">
+                    <p>A free 5-day bootcamp is being organized in Seminar Hall 2 on building responsive websites from scratch using HTML, CSS, and basic JavaScript. Highly recommended for 1st and 2nd-year students who want to build a foundation.</p>
+                    <br>
+                    <strong>Cost:</strong> Free (College ID required) <br>
+                    <strong>Date:</strong> 25th March 2026
+                </div>
+                <div class="post-footer">
+                    <button class="btn" style="padding: 5px 10px; font-size: 14px;">Register for Workshop</button>
+                </div>
+            </div>
+
+            <!-- Opportunity 3 -->
+            <div class="post-card" style="width: 100%;">
+                <div class="post-header">
+                    <h3 class="post-title">Data Analytics Internship at DataSys</h3>
+                    <div class="post-meta">
+                        Shared by <strong>Priya Patel (Alumni)</strong> | Bangalore (Hybrid) | 6 months
+                    </div>
+                </div>
+                <div class="post-body">
+                    <p>My company is hiring Data Analytics interns. You must be proficient in SQL, Python, and basic Data Visualization using PowerBI or Tableau. Preference will be given to students who have done independent SQL projects.</p>
+                    <br>
+                    <strong>Role:</strong> Data Intern <br>
+                    <strong>Deadline:</strong> April 15, 2026
+                </div>
+                <div class="post-footer">
+                    <button class="btn" style="padding: 5px 10px; font-size: 14px;">Direct Application</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p><strong>UniHub - A Student Mini Project</strong></p>
+            <p>&copy; 2026 College Student Community</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            const loginBtn = document.getElementById('login-btn');
+            const userMenu = document.getElementById('user-menu');
+            const hamburgerBtn = document.getElementById('hamburger-btn');
+            const logoutDropdown = document.getElementById('logout-dropdown');
+            const logoutBtn = document.getElementById('logout-btn');
+
+            if (isLoggedIn === 'true') {
+                if (loginBtn) loginBtn.style.display = 'none';
+                if (userMenu) userMenu.style.display = 'flex';
+            }
+
+            if (hamburgerBtn) {
+                hamburgerBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    logoutDropdown.style.display = logoutDropdown.style.display === 'none' ? 'block' : 'none';
+                });
+            }
+
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    localStorage.removeItem('isLoggedIn');
+                    window.location.reload();
+                });
+            }
+
+            document.addEventListener('click', function(e) {
+                if (logoutDropdown && logoutDropdown.style.display === 'block' && !userMenu.contains(e.target)) {
+                    logoutDropdown.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
